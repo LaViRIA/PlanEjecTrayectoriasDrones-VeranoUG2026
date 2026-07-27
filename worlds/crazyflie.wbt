@@ -1,0 +1,77 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../protos/Crazyflie.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/manhole/protos/SquareManhole.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/CementTiles.proto"
+
+WorldInfo {
+  info [
+    "Bitcraze's Crazyflie drone."
+    "This simulation allows you to pilot the drone with your keyboard."
+  ]
+  title "Crazyflie"
+  basicTimeStep 40
+}
+Viewpoint {
+  orientation -0.3172853322872766 -0.41820463381513856 0.8511374167376842 4.991300289495425
+  position -12.68634049045141 19.787480241350288 10.18622666415312
+  follow "Crazyflie"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Crazyflie {
+  translation -2 -2 0.0649902
+  rotation 6.959880338775085e-16 9.925218109913464e-17 1 1.5770703061004254
+  controller "Controlador_principal"
+  supervisor TRUE
+  extensionSlot [
+    Accelerometer {
+    }
+  ]
+}
+RectangleArena {
+  floorSize 20 20
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+  wallHeight 1.4
+  wallAppearance CementTiles {
+    textureTransform TextureTransform {
+      scale 2 2
+    }
+  }
+}
+SquareManhole {
+  translation -2 -2 0
+  size 0.6 0.6 0.1
+}
+Transform {
+  translation 1 1 0
+  rotation -0.983575112924757 0.13202301515762926 0.12308501413145283 -1.5842053071795865
+  scale 0.0046 0.0046 0.0046
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "10-rp_dennis_posed_004_3dm_free3d/rp_dennis_posed_004_dif.jpg"
+          ]
+        }
+        roughness 1
+        metalness 0
+        IBLStrength 3
+      }
+      geometry Mesh {
+        url [
+          "10-rp_dennis_posed_004_3dm_free3d/rp_dennis_posed_004_30k.OBJ"
+        ]
+      }
+    }
+  ]
+}
